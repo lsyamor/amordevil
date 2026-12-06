@@ -61,6 +61,8 @@
   .btn.tiny{max-width:none;padding:13px;font-size:13.5px}
 
   .footnote{margin-top:26px;font-size:11.5px;color:#A0A3AE;letter-spacing:.04em}
+  .vbadge{margin-top:24px;font-size:12px;color:#A0A3AE;letter-spacing:.06em}
+  .vbadge b{color:#8B5FBF;font-size:15px;font-weight:700;padding:0 3px;font-variant-numeric:tabular-nums}
 
   /* ===== 进度 ===== */
   .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);
@@ -238,6 +240,7 @@
       </div>
       <button class="btn" id="startBtn">开始测试</button>
       <div class="footnote">约 8 分钟 · 没有正确答案 · 结果只在你的浏览器里计算<br>一个中二恋爱浓度严重超标的自我观察游戏，术语仅作修辞，请勿当真</div>
+      <div class="vbadge">已 有 <b id="visitNum">275</b> 人 走 进 这 扇 门</div>
     </div>
   </div>
 </section>
@@ -1207,6 +1210,23 @@ $("againBtn").onclick = function(){
   show("v-intro");
 };
 
+
+/* ===== 访问计数：基准 275 + 真实访问 ===== */
+(function(){
+  var BASE = 275;
+  var API = "https://abacus.jasoncameron.dev/hit/isyamor/amordevil-romantic";
+  function paint(n){
+    var el = document.getElementById("visitNum");
+    if(el) el.textContent = (BASE + n).toLocaleString();
+  }
+  paint(0);
+  try{
+    fetch(API, {cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(d && typeof d.value === "number" && d.value >= 0) paint(d.value); })
+      .catch(function(){});
+  }catch(e){}
+})();
 
 /* ===== 口令 ===== */
 var PASSCODE = "今朝有酒今朝醉";
